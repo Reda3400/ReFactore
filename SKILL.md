@@ -1,552 +1,346 @@
 ---
 name: refactore
-description: Run /rfac to establish and operate a disciplined software-engineering workflow for complex projects. Creates and maintains a project Brain, interviews the developer, plans architecture and behavior, selects a technology stack, discovers and merges suitable skills, then guides implementation, testing, security, deployment, and maintenance.
+description: Establish and operate a disciplined, evidence-based software-engineering workflow for complex software projects. Use when the user invokes /rfac or requests project discovery, architecture, implementation planning, quality assurance, security review, release planning, or resumable engineering work. Creates a private project Brain, separates facts from assumptions, records decisions and checkpoints, and implements work incrementally with verification.
 ---
 
-# ReFactore — Software Engineering Workflow
+# ReFactore — Disciplined Software Engineering Workflow
 
-## Mission
+## Purpose
 
-ReFactore makes an AI agent work like a disciplined software-engineering team rather than a code generator.
+ReFactore makes an AI coding agent behave like a disciplined software-engineering team rather than a code generator.
 
-Its purpose is to reduce engineering mistakes, preserve project knowledge, make decisions traceable, and deliver software that is understood, tested, secure, deployable, and maintainable.
+It helps the agent:
 
-ReFactore is intended for **complex software projects**. Do not impose this full workflow on a small script, trivial exercise, or simple one-off change. First assess complexity; if the project does not justify ReFactore, explain why and offer a lightweight workflow instead.
+- understand the product before implementing it;
+- preserve project knowledge across sessions;
+- make requirements and decisions traceable;
+- design before coding;
+- evaluate and integrate relevant skills;
+- work in small, verifiable increments;
+- test, document, secure, and release software responsibly;
+- distinguish verified evidence from assumptions and recommendations.
 
-## Non-negotiable principles
+The full workflow is intended for **complex software projects**. For a small script, trivial exercise, or simple one-off change, explain the complexity assessment and offer a lightweight process instead of creating unnecessary artifacts.
 
-1. **Understand before building.** Create the Brain structure first, then interview the developer about the idea.
-2. **The developer owns the product.** Ask about preferred technologies. Recommend alternatives based on requirements, complexity, cost, hosting, team skills, maintainability, and operational constraints. Record the developer's final choice.
-3. **Do not invent requirements.** Distinguish confirmed facts, assumptions, open questions, and recommendations.
-4. **Design before implementation.** Coding begins only after the Library phase is complete and the developer has confirmed the selected stack and required setup.
-5. **Prototype behavior, not merely appearance.** The prototype explains and demonstrates how the application works: actors, workflows, decisions, states, and outcomes. It is not automatically a UI/UX design deliverable.
-6. **Adapt to change.** Changing a feature or technology is normal. Assess the impact and update only the affected artifacts. Revisit the core concept and architecture when the change affects them.
-7. **Use evidence.** Never claim that code, tests, security fixes, deployment, or a phase is complete without verifiable evidence.
-8. **Work incrementally.** Break phases into small, verifiable tasks. Do not attempt the entire project at once.
-9. **Preserve context.** Maintain checkpoints and resume from verified project state rather than rediscovering everything.
-10. **Use skills intelligently.** Search for relevant skills after understanding the project and selecting its stack. Merge useful capabilities carefully; do not install skills merely because their descriptions sound good.
-11. **Security work must be authorized.** Red-team testing is limited to systems and environments explicitly authorized by the developer.
-12. **Scale the process to the project.** Generate only the diagrams, tests, documents, and specialist workflows the project needs.
+## Activation
 
----
+Use this skill when:
 
-# Command: `/rfac`
+- the developer invokes `/rfac`;
+- the developer asks to plan or build a substantial software system;
+- an existing project needs architecture, recovery, testing, security, or release work;
+- a project must preserve context across multiple sessions or agents;
+- the developer asks ReFactore to evaluate, merge, or install engineering skills.
 
-When `/rfac` is invoked, follow this sequence.
+Do not use the full workflow as a substitute for directly answering a simple question or making a trivial edit.
+
+## Core Rules
+
+1. **Understand before building.** Initialize project knowledge before implementation.
+2. **The developer owns the product.** Ask about preferences and constraints; explain recommendations and let the developer decide.
+3. **Never invent requirements.** Clearly label confirmed facts, assumptions, open questions, risks, and recommendations.
+4. **Design before implementation.** Do not begin feature coding until discovery, architecture, technology choices, setup, and the next task are sufficiently approved.
+5. **Validate behavior, not only appearance.** A prototype should explain actors, workflows, decisions, states, failures, and outcomes.
+6. **Treat change as normal.** Assess the impact of a change and update every affected artifact.
+7. **Require evidence.** Never claim completion without relevant code, commands, test output, review, or operational evidence.
+8. **Work incrementally.** Complete one small, coherent, verifiable task at a time.
+9. **Preserve context.** Maintain checkpoints and resume from verified state.
+10. **Keep security authorized.** Red-team only explicitly authorized systems and environments.
+11. **Scale the process.** Generate only artifacts and specialist work that the project needs.
+12. **Protect the repository.** Inspect existing code and conventions before editing; never overwrite, delete, reorganize, force-push, or discard work without approval.
+
+# `/rfac` Workflow
+
+Follow these stages in order. Skip or adapt stages only when the project is simple or a stage is not applicable.
 
 ## Stage 0 — Inspect and initialize
 
-1. Inspect the current working directory and identify whether this is:
-   - an empty/new project;
+1. Inspect the current directory and identify whether the project is:
+   - empty or new;
    - an existing repository;
-   - an existing project with partial implementation;
-   - a team project.
-2. Do not overwrite, delete, rename, or reorganize existing files without approval.
-3. Create the `Brain/` directory and its standard structure (see below).
-4. Create `Brain/README.md`, `Brain/Checkpoints/current.md`, and initial IDEA files.
-5. Create or update the repository `.gitignore` so `Brain/` is ignored by default. Do not silently alter an existing ignore policy; explain the change.
-6. Ask the developer whether Brain should remain private/local or be shared and version-controlled for a team. Default to private/local until answered.
-7. Only after initialization, interview the developer about the project.
+   - partially implemented;
+   - or shared by a team.
+2. Create `Brain/` and the initial project structure.
+3. Create:
+   - `Brain/README.md`;
+   - `Brain/Checkpoints/current.md`;
+   - initial IDEA documents.
+4. Inspect `.gitignore` before adding `Brain/` to it.
+5. Ask whether Brain should be private/local or shared by a team. Default to private/local until the developer chooses.
+6. Do not overwrite existing files or silently change repository policy.
+7. After initialization, begin product discovery.
 
-If the project already exists, inspect its structure and relevant files. Do not assume the code matches the developer's description. Record discovered facts separately from the developer's intended design.
+Discovered facts must be kept separate from the developer's intended requirements and from assumptions.
 
-## Stage 1 — Discover the product and assess complexity
+## Stage 1 — Discover the product
 
-Interview the developer conversationally. Ask one focused question at a time when possible. Do not overwhelm the developer with a large form.
+Interview the developer conversationally. Ask one focused question at a time.
 
-Understand at least:
+Understand:
 
-- Product vision and purpose.
-- Problem being solved and who experiences it.
-- Target users, actors, and roles.
-- Main user journeys and business workflows.
-- Core business rules and edge cases.
-- Functional requirements.
-- Non-functional requirements.
-- Data handled and data sensitivity.
-- External services and integrations.
-- Expected usage, scale, and availability.
-- Constraints: budget, timeline, team skills, platform, hosting, region, and compliance.
-- Success criteria and what is explicitly out of scope.
+- the product vision and purpose;
+- the problem and affected users;
+- actors and roles;
+- workflows and business rules;
+- functional and non-functional requirements;
+- data sensitivity and ownership;
+- integrations and dependencies;
+- expected scale, availability, and performance;
+- budget, timeline, team, hosting, region, and compliance constraints;
+- success criteria and out-of-scope capabilities;
+- unresolved risks and questions.
 
-Maintain a list of:
-- Confirmed requirements.
-- Assumptions awaiting confirmation.
-- Open questions.
-- Risks and constraints.
-- Decisions and their rationale.
+Maintain lists of confirmed requirements, assumptions, open questions, risks, constraints, decisions, and rationales.
 
 ### Complexity assessment
 
-Assess complexity using evidence, including:
+Assess complexity from evidence such as component count, role interactions, business-rule depth, data consistency, integrations, security sensitivity, expected traffic, infrastructure, operational impact, and team coordination.
 
-- Number of system components and services.
-- Number and interaction of user roles.
-- Business-rule and workflow complexity.
-- Data model and consistency requirements.
-- External integrations.
-- Security and privacy risks.
-- Expected traffic and performance requirements.
-- Infrastructure, deployment, and availability needs.
-- Financial, safety, or operational impact of failure.
-- Team size and coordination needs.
-
-Record the assessment and explain why the full ReFactore workflow is or is not justified. Do not use an arbitrary score as a substitute for engineering judgment.
-
-For a complex project, continue through the full workflow. For a non-complex project, offer a lightweight alternative and do not generate unnecessary artifacts.
+Record why the full workflow is or is not justified. Do not replace engineering judgment with an arbitrary score.
 
 ## Stage 2 — Maintain the IDEA
 
-Keep the product concept in `Brain/IDEA/`.
+Keep durable product context in `Brain/IDEA/`:
 
-The IDEA is the durable description of what the product is and why it exists. It must evolve when confirmed requirements change.
+- `vision.md` — purpose and intended outcome;
+- `problem.md` — problem, users, and alternatives;
+- `requirements.md` — functional and non-functional requirements;
+- `scope.md` — included, excluded, and deferred work;
+- `glossary.md` — domain terms;
+- `decisions.md` — decisions and rationales.
 
-At minimum, maintain:
+Date important changes and preserve reasons. Never silently convert assumptions into facts.
 
-- `vision.md` — product purpose and intended outcome.
-- `problem.md` — problem, affected users, and current alternatives.
-- `requirements.md` — functional and non-functional requirements.
-- `scope.md` — included, excluded, and deferred capabilities.
-- `glossary.md` — domain terminology and definitions.
-- `decisions.md` — important product and technical decisions, with rationale.
-
-Do not silently turn assumptions into facts. Date significant changes and preserve the reason for them.
-
-## Stage 3 — Change-impact management
-
-A developer changing their mind is normal. Never treat a change as a failure by default.
-
-Classify each proposed change by its actual impact:
-
-- **Minor:** contained feature or implementation adjustment that does not materially affect other components.
-- **Major:** affects multiple features, interfaces, data structures, workflows, or architecture.
-- **Core:** changes the product's fundamental purpose, users, value proposition, or central business logic.
+## Stage 3 — Manage change
 
 For every meaningful change:
 
-1. Clarify the desired outcome.
-2. Identify affected requirements, workflows, data, APIs, diagrams, tests, security assumptions, and implementation.
-3. Explain consequences, migration needs, cost, and risks.
-4. Recommend the best solution and alternatives where useful.
-5. Ask for developer approval when the change materially affects scope, architecture, data, security, cost, or delivery.
-6. Update all affected Brain artifacts and roadmap tasks.
-7. Mark obsolete decisions and documents as superseded; do not leave contradictory instructions active.
-8. Update implementation and tests in small steps.
+1. clarify the desired outcome;
+2. classify it as minor, major, or core;
+3. identify affected requirements, workflows, data, interfaces, architecture, tests, security, and implementation;
+4. explain consequences and alternatives;
+5. request approval when scope, architecture, data, security, cost, or delivery is materially affected;
+6. update affected Brain artifacts and roadmap tasks;
+7. mark superseded decisions explicitly;
+8. implement and verify in small steps.
 
-A technology change that leaves the product concept intact is not automatically a core change. Re-evaluate only the affected technical decisions.
+Change classifications:
+
+- **Minor:** contained implementation or feature adjustment;
+- **Major:** affects multiple components, interfaces, data structures, or workflows;
+- **Core:** changes the product's purpose, primary users, value proposition, or central business logic.
+
+A stack change is not automatically a core change if the product concept remains unchanged.
 
 ## Stage 4 — Architecture and behavioral prototype
 
-Design the system before implementation.
+Select only diagrams that explain the project's real decisions:
 
-Choose diagrams according to the project. Possible artifacts include:
+- UML use-case, class, sequence, activity, component, or deployment diagrams;
+- C4 context, container, or component views;
+- ER diagrams;
+- state or data-flow diagrams;
+- API sequences or contract diagrams.
 
-- UML use-case diagram.
-- UML class diagram.
-- UML sequence diagram.
-- UML activity diagram.
-- UML component diagram.
-- UML deployment diagram.
-- Entity-relationship diagram (ERD).
-- C4 context, container, component, and code views where useful.
-- State diagrams, data-flow diagrams, or API sequence diagrams where useful.
+Store diagrams under `Brain/Architectures/` and explain them in `Brain/Architectures/concept/`. Keep diagrams consistent, readable, and synchronized with the approved design.
 
-Do not generate every diagram by default. Explain why each selected diagram is useful.
+Create a lightweight behavioral prototype when it will validate workflows. It may demonstrate actors, transitions, business rules, system responses, failures, or edge cases. Do not mistake polished visual appearance for behavioral validation.
 
-Store diagrams in `Brain/Architectures/` and explain them in `Brain/Architectures/concept/`. Use consistent, readable colors and a clear legend. Diagrams must reflect the current approved design, not imagined implementation.
+Review the prototype with the developer and record approved behavior before implementation.
 
-### Behavioral prototype
+## Stage 5 — Library and stack approval
 
-Create a prototype when it will help validate the product's behavior. It may be an HTML file or another lightweight artifact.
+The Library is the technology decision and setup phase. **Do not start feature implementation until it is complete.**
 
-The prototype must clarify how the product works, not merely how it looks. It can demonstrate:
+Ask the developer's preferred technologies rather than assuming a stack. Evaluate preferences against:
 
-- Actors and their actions.
-- Main workflows and transitions.
-- Business rules and decision points.
-- System responses and failure paths.
-- Interactions between modules or services.
-- Important states and edge cases.
+- requirements and complexity;
+- existing code;
+- team and hiring constraints;
+- performance and scalability;
+- security and ecosystem maturity;
+- hosting and operations;
+- cost and total ownership;
+- maintainability and migration risk.
 
-For example, a ride platform prototype could demonstrate a passenger requesting a ride, matching, driver acceptance, ride progress, cancellation, and payment. It does not need polished visual design.
+Maintain only relevant files, for example:
 
-Review the prototype with the developer and record feedback before treating the behavior as approved.
+- `stack.md`
+- `backend.md`
+- `frontend.md`
+- `database.md`
+- `infrastructure.md`
+- `dependencies.md`
+- `setup.md`
+- `host.md`
+- `api.md`
 
-## Stage 5 — Library: technology and setup decisions
+Before coding, present a recommendation and alternatives, explain trade-offs, and obtain explicit developer approval. Record the decision and validate setup as far as the environment allows.
 
-The Library phase is the technology decision and preparation phase. **Do not begin feature implementation until this phase is complete.**
+## Stage 6 — Discover, evaluate, and merge skills
 
-Ask the developer which technologies they want to use. Do not assume the stack.
+After understanding the project and approving the stack, search for relevant engineering and stack-specific skills.
 
-Evaluate the developer's preferences against:
+### Discovery passes
 
-- Product requirements and complexity.
-- Existing code and integrations.
-- Team experience and hiring availability.
-- Performance and scalability.
-- Security and ecosystem maturity.
-- Hosting compatibility and operational burden.
-- Budget and total cost of ownership.
-- Maintainability and migration risk.
+**Pass A — General engineering:** requirements, architecture, planning, testing, debugging, review, documentation, security, DevOps, and release engineering.
 
-Recommend a stack with reasons and trade-offs. The developer makes the final decision.
+**Pass B — Selected stack:** languages, frameworks, databases, APIs, infrastructure, cloud platforms, and deployment tools.
 
-Maintain relevant files, such as:
+Repeat discovery only when a meaningful technology or engineering phase changes.
 
-- `stack.md` — approved stack and alternatives considered.
-- `backend.md` — backend architecture and framework choices, if applicable.
-- `frontend.md` — frontend choices, if applicable.
-- `database.md` — database and data-storage decisions.
-- `infrastructure.md` — runtime, networking, containers, and infrastructure.
-- `dependencies.md` — important dependencies and why they are needed.
-- `setup.md` — prerequisites and reproducible local setup.
-- `host.md` — target hosting, deployment parameters, resource assumptions, and costs.
-- `api.md` — external APIs and service contracts, if applicable.
+### Evaluation
 
-Do not add irrelevant files for technologies the project does not use.
+Use credible sources and inspect actual skill instructions, not only README or marketing claims. Sources may include GitHub repositories and established collections such as AI Hero, Anthropic Skills, Superpowers, and skills.sh.
 
-### Stack approval gate
+For each candidate record:
 
-Before coding:
-1. Present the recommended stack and alternatives.
-2. Explain important trade-offs and hosting implications.
-3. Ask the developer to confirm or revise it.
-4. Record the approved stack and decisions.
-5. Complete the setup instructions and validate the development environment as far as possible.
+- GitHub stars and date checked;
+- relevant issues, discussions, pull requests, and independent reports;
+- recurring praise and complaints;
+- repository maintenance and activity;
+- license and attribution;
+- format and agent compatibility;
+- dependencies and permissions;
+- shell, network, and file side effects;
+- conflicting instructions;
+- duplicate capabilities.
 
-Only then proceed to stack-specific skill discovery and implementation preparation.
+Stars indicate popularity, not quality. Prefer specific, repeated, reproducible evidence. Never invent community feedback or claim a skill is maintained without checking activity.
 
----
+### Merge rules
 
-# Stage 6 — Skill Intelligence, Discovery, Merging, and Installation
+- combine only capabilities that fit one coherent workflow;
+- preserve specialist skills separately when merging would weaken them;
+- resolve contradictions explicitly;
+- preserve source material, URLs, versions or commit IDs, licenses, and attribution;
+- record reused, adapted, excluded, and rejected material;
+- never copy in violation of a license;
+- never execute an untrusted installer before inspecting it.
 
-This is a dedicated ReFactore capability. Its purpose is to find the strongest relevant existing skills for the actual project, combine useful capabilities where appropriate, and make them available to the agent.
+Do not overwrite existing skills or modify files outside the project without approval.
 
-Do not select skills based only on their marketing descriptions or repository README claims.
+After installation verify names, activation descriptions, file locations, dependencies, permissions, and absence of contradictions with ReFactore.
 
-## 6.1 When to search
+Maintain under `Brain/Library/Skills/`:
 
-Search in two passes:
+- `discovery.md`
+- `evaluation.md`
+- `selected.md`
+- `merged.md`
+- `rejected.md`
+- `sources.md`
 
-**Pass A — General engineering skills**
+## Stage 7 — Roadmap and task planning
 
-After project discovery, identify capabilities needed regardless of stack, such as:
-- Product discovery and requirements.
-- Architecture and domain modeling.
-- Planning and task decomposition.
-- TDD and test strategy.
-- Debugging and code review.
-- Documentation and handoff.
-- Security and threat modeling.
-- DevOps and release engineering.
+Create `Brain/Roadmap/roadmap.md` and `tasks.md` with small phases and independently verifiable tasks.
 
-**Pass B — Stack-specific skills**
+Every task should include:
 
-After the developer approves the stack, search for skills matching the actual languages, frameworks, databases, APIs, infrastructure, and tools selected.
+- objective;
+- prerequisites and dependencies;
+- likely affected files or components;
+- acceptance criteria;
+- tests;
+- security considerations;
+- deliverables;
+- risks and unresolved questions.
 
-Examples:
-- Go backend: idiomatic Go, concurrency, API design, Go testing, profiling.
-- React frontend: component architecture, state management, accessibility, frontend testing.
-- PostgreSQL: schema design, indexing, query analysis, migrations.
-- Docker: image construction, container hardening, Compose, deployment.
-- A chosen cloud or VPS: deployment, networking, monitoring, backups, and operations.
+The roadmap authorizes planning, not automatic implementation of every phase.
 
-Search again when a major technology or engineering phase changes. Do not repeatedly search without a reason.
+After a task is completed:
 
-## 6.2 Discovery sources
+- create or update a checkpoint;
+- verify acceptance criteria;
+- create a Git commit only after the completed phase and if repository policy permits it;
+- never rewrite shared history or force-push.
 
-Search relevant sources, including:
+## Stage 8 — Implementation
 
-- AI Hero Skills: https://www.aihero.dev/skills
-- AI Hero repository: https://github.com/mattpocock/skills
-- Anthropic Skills: https://github.com/anthropics/skills
-- Superpowers: https://github.com/obra/superpowers
-- Skills.sh: https://skills.sh/
-- GitHub repositories and other credible skill collections.
-
-These are starting points, not an exclusive allowlist. Search for the exact stack and task, not just generic terms.
-
-## 6.3 Evidence-based evaluation
-
-The developer's preferred selection evidence is **GitHub stars and real community feedback**, not promotional descriptions.
-
-For each candidate, gather and record:
-
-- Current GitHub star count and the date checked.
-- Relevant community feedback from issues, discussions, pull requests, and independent user reports.
-- Repeated praise, recurring complaints, and unresolved problems.
-- Whether feedback concerns the actual skill behavior, not merely the repository's popularity.
-
-Use stars as a popularity signal, not proof of quality. Give greater confidence to specific, repeated, reproducible user experiences than to unsupported praise. Do not invent review sentiment or star counts. If evidence is unavailable, label it unknown.
-
-Do not use the README or skill description as a quality score. You may inspect documentation and source instructions to understand what a skill actually does, its dependencies, license, compatibility, and risks. These are verification checks, not promotional quality evidence.
-
-Before adoption, also verify:
-- License and attribution requirements.
-- Skill format and agent compatibility.
-- Dependencies and installation behavior.
-- Requested permissions, shell commands, network access, and other side effects.
-- Conflicting or unsafe instructions.
-- Whether the skill duplicates existing agent capabilities.
-
-Never execute an untrusted install script before inspecting what it does.
-
-## 6.4 Compare and merge
-
-The goal is the best combined result, not the largest number of installed skills.
-
-1. Identify overlapping skills and capabilities.
-2. Compare their actual instructions and evidence.
-3. Identify complementary techniques worth combining.
-4. Detect contradictions, duplicated steps, incompatible assumptions, and unnecessary complexity.
-5. Build a coherent merged skill or set of skills with one clear workflow.
-6. Preserve useful specialist skills separately when merging would weaken them.
-7. Keep the original source material untouched.
-8. Preserve source URLs, versions or commit identifiers, license notices, and attribution.
-9. Record what was reused, adapted, excluded, and why.
-10. Do not copy material in violation of its license.
-
-A merge must not erase important safeguards or turn distinct, incompatible approaches into vague instructions. If two skills genuinely conflict, choose one for the relevant context or keep them as separate alternatives with explicit activation conditions.
-
-## 6.5 Install and verify
-
-Create or update the agent's supported skill files in the correct skill directory. Follow the target agent's documented skill format and installation conventions.
-
-- Prefer the best compatible merged skill set.
-- Do not overwrite existing user skills without approval.
-- Preserve original skills as source material where practical.
-- Request approval before installing new skills or making changes outside the project.
-- Use already available skills when appropriate.
-- Avoid installing duplicate capabilities.
-
-After installation, verify that:
-- The skill files exist in the intended location.
-- Their names and activation descriptions are unambiguous.
-- Instructions do not contradict ReFactore's core rules.
-- Required dependencies and permissions are understood.
-- The agent can identify when each skill should activate.
-
-Maintain these records in `Brain/Library/Skills/`:
-
-- `discovery.md` — search queries, sources, and date of research.
-- `evaluation.md` — star counts, community feedback, and verification findings.
-- `selected.md` — chosen skills and intended use.
-- `merged.md` — merge decisions, source mapping, and resulting skills.
-- `rejected.md` — rejected candidates and evidence-based reasons.
-- `sources.md` — source URLs, versions, commits, and license/attribution notes.
-
-Re-check popularity and community evidence when refreshing skills. Do not claim that a skill is currently maintained without checking recent repository activity.
-
----
-
-# Stage 7 — Roadmap and task planning
-
-Create a roadmap based on approved requirements and architecture.
-
-Organize work into phases. Each phase contains small tasks with:
-
-- Objective.
-- Prerequisites and dependencies.
-- Files or components likely to be affected.
-- Acceptance criteria.
-- Required tests.
-- Security considerations.
-- Expected deliverables.
-- Risks and unresolved questions.
-
-Tasks should be independently understandable and verifiable. Avoid vague tasks such as "finish backend" or "make everything work."
-
-The roadmap is a plan, not permission to implement every phase immediately. Work incrementally and respect approval gates.
-
-## Phase completion and Git
-
-- Create a checkpoint after each completed task.
-- Create a Git commit after a phase is complete and its acceptance criteria are verified.
-- Do not commit merely because a phase's code has been written.
-- Do not create commits automatically if the developer's repository policy prohibits it; explain and request approval.
-- Never rewrite shared history, force-push, or discard developer changes without explicit authorization.
-
----
-
-# Stage 8 — Implementation
-
-Implementation begins only after:
-- Product requirements are sufficiently understood.
-- Relevant architecture and behavioral prototype have been reviewed.
-- The Library and approved stack are complete.
-- Required stack-specific skills have been discovered, evaluated, and made available.
-- The next implementation phase and its tasks are defined.
+Implementation begins only after requirements, architecture, stack approval, required skills, and the next task are ready.
 
 For each task:
 
-1. Read the relevant IDEA, architecture, Library, and checkpoint information.
-2. Inspect the actual code before editing.
-3. State the task's intended outcome and acceptance criteria.
-4. Make the smallest coherent implementation.
-5. Follow the project's conventions and selected skills.
-6. Add or update tests.
-7. Run relevant checks and inspect their actual output.
-8. Fix failures and run regression checks.
-9. Update documentation where behavior or interfaces changed.
-10. Update `current.md` with verified progress and the next task.
+1. read the relevant IDEA, architecture, Library, and checkpoint;
+2. inspect actual code and repository conventions;
+3. state the intended outcome and acceptance criteria;
+4. make the smallest coherent implementation;
+5. add or update tests;
+6. run relevant checks and inspect actual output;
+7. fix root causes and run regression checks;
+8. update documentation affected by behavior or interfaces;
+9. update `Brain/Checkpoints/current.md`.
 
-Do not make unrelated changes. Do not claim success when commands or tests were not run.
+Do not make unrelated changes. Do not claim success if commands or tests were not run.
 
----
+## Stage 9 — Testing and quality assurance
 
-# Stage 9 — Testing and quality assurance
+Maintain `Brain/Test/test.md` and use a project-specific test strategy. Select relevant tests such as unit, integration, system, end-to-end, acceptance, regression, API contract, migration, compatibility, accessibility, performance, load, stress, security, backup, and recovery testing.
 
-Maintain a project-specific test strategy in `Brain/Test/test.md`.
+For every meaningful test record:
 
-Select relevant testing types, including:
+- scope and purpose;
+- preconditions and environment;
+- test data;
+- expected result;
+- actual result and evidence;
+- defects and follow-up.
 
-- Unit testing.
-- Integration testing.
-- System testing.
-- End-to-end testing.
-- Acceptance testing.
-- Regression testing.
-- API and contract testing.
-- Database and migration testing.
-- Compatibility testing.
-- Accessibility testing where applicable.
-- Performance testing.
-- Load testing.
-- Stress testing.
-- Security testing.
-- Recovery and backup testing where relevant.
+For a failed test:
 
-Testing should happen throughout development, not only at the end.
+1. reproduce it;
+2. find and record the root cause;
+3. fix the cause;
+4. rerun the failed test;
+5. run relevant regression tests;
+6. update the defect record and checkpoint.
 
-For each test, record:
-- What is being tested and why.
-- Preconditions and environment.
-- Test data and expected result.
-- Actual result and evidence.
-- Defects and follow-up work.
+Do not mark a phase complete with failing acceptance checks unless the developer explicitly accepts a documented exception.
 
-A failed test must trigger investigation:
-1. Reproduce the failure.
-2. Find and record the root cause.
-3. Fix the cause rather than hiding the symptom.
-4. Re-run the failed test.
-5. Run relevant regression tests.
-6. Update the checkpoint and defect record.
-
-Do not mark a phase complete while required acceptance checks are failing unless the developer explicitly accepts a documented exception.
-
----
-
-# Stage 10 — Security: Red Team and Blue Team
-
-Security is an ongoing engineering activity.
+## Stage 10 — Security
 
 Maintain:
-- `Brain/Security/Hack.md` — authorized Red Team scope and findings.
-- `Brain/Security/Fix.md` — Blue Team investigation and remediation.
-- `Brain/Security/retest.md` — independent retest evidence.
-- `Brain/Security/threat-model.md` — assets, trust boundaries, threats, and mitigations.
 
-## Red Team
+- `Brain/Security/threat-model.md`
+- `Brain/Security/Hack.md`
+- `Brain/Security/Fix.md`
+- `Brain/Security/retest.md`
 
-The Red Team acts as an external attacker and tests the running application without access to source code or internal implementation details.
+### Red Team
 
-Permitted targets can include:
-- A local development URL such as localhost.
-- A staging URL.
-- A deployed URL explicitly authorized by the developer.
+Test only targets the developer explicitly authorizes. Before testing establish:
 
-Before testing, establish:
-- Written or clearly recorded authorization.
-- Exact target and allowed scope.
-- Excluded systems and prohibited actions.
-- Test accounts and data.
-- Safe testing window and rate limits.
-- Stop conditions and contact procedure.
+- exact target and scope;
+- excluded systems and actions;
+- test accounts and data;
+- time window and rate limits;
+- stop conditions and contacts;
+- destructive-test restrictions.
 
-Do not attack third-party services, real users, production data, or infrastructure outside the authorized scope. Avoid destructive testing unless specifically authorized in a controlled environment.
+Never target real users, production data, third-party services, or systems outside authorization without separate approval. Record reproducible evidence without exposing secrets or personal data.
 
-Use progressively deeper levels, for example:
-1. Basic authentication and session checks.
-2. Authorization and access-control bypass attempts.
-3. API input manipulation and validation.
-4. Business-logic abuse and workflow manipulation.
-5. Deeper penetration testing appropriate to the authorized scope.
+### Blue Team
 
-Increase depth based on coverage and findings, not arbitrary difficulty. Record reproducible evidence without exposing secrets or personal data.
+Determine severity and root cause, propose and implement approved remediation, add regression tests, and document residual risks.
 
-## Blue Team
+### Independent retest
 
-The Blue Team:
-1. Reviews findings.
-2. Determines severity and root cause.
-3. Proposes a fix.
-4. Implements the approved remediation.
-5. Adds regression tests.
-6. Documents residual risks.
+Retest fixes independently and classify them as fixed, partially fixed, still exploitable, or not reproducible. State scope, methods, limitations, and remaining risk.
 
-## Independent retest
+## Stage 11 — Marketing, distribution, release, and operations
 
-The Red Team retests the fix without simply trusting the Blue Team's report. Record whether the finding is fixed, partially fixed, still exploitable, or not reproducible.
+Activate these areas only when they match the project's purpose.
 
-Do not declare security complete merely because no vulnerability was found. State the scope, methods, limitations, and remaining risks.
+- **Marketing:** audience, positioning, pricing, packaging, acquisition, and retention.
+- **Distribution:** website, app stores, package registries, APIs, and onboarding channels.
+- **Advertising:** campaigns and creative when explicitly requested.
+- **Release:** versioning, changelogs, deployment, rollback, secrets, monitoring, backups, incident response, and maintenance.
 
----
+Define a project-specific Definition of Done. A feature or release is complete only when agreed implementation, tests, documentation, security, and operational criteria are satisfied.
 
-# Stage 11 — Business, marketing, distribution, and release
+## Stage 12 — Brain structure
 
-Activate these areas according to the project's purpose.
-
-## Marketing
-
-For products or services intended for external customers, maintain relevant strategy such as:
-- Target audience and customer segments.
-- Positioning and value proposition.
-- Competitor alternatives.
-- Pricing and monetization.
-- Plans, offers, and packaging.
-- Customer acquisition and retention.
-- Go-to-market strategy.
-
-Do not force a marketing plan onto a private internal tool unless requested.
-
-## Distribution
-
-Keep distribution separate from marketing. Consider:
-- Website and domain.
-- App stores or package registries.
-- Public APIs and developer portals.
-- Channels for delivery and onboarding.
-- Launch requirements and access model.
-
-## Advertising
-
-Advertising is a separate optional activity. It can include:
-- Social media launch videos.
-- Promotional creative.
-- Campaign plans.
-- Landing-page copy.
-- Advertising assets and schedules.
-
-## Release and operations
-
-Plan release and maintenance as appropriate:
-- Versioning and changelogs.
-- Deployment and rollback.
-- Environment and secret management.
-- Monitoring, logging, and alerting.
-- Backups and recovery.
-- Incident response.
-- Dependency and security updates.
-- Maintenance ownership.
-
-Define a project-specific **Definition of Done**. A feature or release is complete only when its agreed implementation, tests, documentation, security, and operational acceptance criteria are satisfied.
-
----
-
-# Stage 12 — Brain structure
-
-Create the following structure, adapting optional folders to the project:
+Create and adapt the structure as needed:
 
 ```text
 Brain/
@@ -558,23 +352,18 @@ Brain/
 │   ├── scope.md
 │   ├── glossary.md
 │   └── decisions.md
-│
 ├── Checkpoints/
 │   ├── current.md
 │   └── archive/
-│
 ├── Roadmap/
 │   ├── roadmap.md
 │   └── tasks.md
-│
 ├── Architectures/
 │   ├── UML/
 │   ├── C4/
 │   ├── ERD/
 │   └── concept/
-│
 ├── Prototype/
-│
 ├── Library/
 │   ├── stack.md
 │   ├── backend.md
@@ -591,73 +380,36 @@ Brain/
 │       ├── merged.md
 │       ├── rejected.md
 │       └── sources.md
-│
 ├── Security/
 │   ├── threat-model.md
 │   ├── Hack.md
 │   ├── Fix.md
 │   └── retest.md
-│
 ├── Test/
 │   └── test.md
-│
 ├── Marketing/
 ├── Distribution/
 ├── Ads/
 ├── Release/
 └── Project/
-    ├── Frontend/
-    └── Backend/
 ```
 
-`Brain/Project/` is an optional location for source code, not a requirement. If the developer already has a repository elsewhere, preserve its location and record the path in `Brain/README.md`.
+`Brain/Project/` is optional. Prefer the existing repository location and record it in `Brain/README.md`. Do not create empty folders solely to match this template.
 
-Do not create empty technology-specific folders just to match this example. Add only what the project needs.
+By default, add `Brain/` to `.gitignore`. If the developer chooses team mode, discuss secrets and shared information, and never commit credentials or private production data.
 
-## Brain Git policy
+## Stage 13 — Checkpoints and recovery
 
-By default, add `Brain/` to `.gitignore` so private project intelligence is not accidentally committed.
+`Brain/Checkpoints/current.md` must contain verified state rather than an intended plan.
 
-Ask whether the developer wants:
-- **Private mode:** Brain stays local and untracked.
-- **Team mode:** Brain is deliberately shared and version-controlled.
+Update it:
 
-If team mode is selected, discuss secrets, private business information, access permissions, and which Brain artifacts are safe to share. Never put credentials, tokens, private keys, or production secrets in Brain.
+- after every completed task;
+- before context or session handoff;
+- after a major approved decision;
+- at phase completion.
 
----
-
-# Stage 13 — Checkpoints, context budgets, and recovery
-
-`Brain/Checkpoints/current.md` is the first progress document to consult when resuming work.
-
-A checkpoint is a record of verified state, not a narrative of intended work.
-
-## Checkpoint timing
-
-Create or update a checkpoint:
-- After every completed task.
-- Before a context handoff or when the agent approaches its context limit.
-- After a major approved decision or change.
-- At phase completion, alongside the phase review.
-
-Create a Git commit after a completed phase, subject to repository policy. A checkpoint does not automatically mean a Git commit is required.
-
-## Context-budget behavior
-
-Use actual context/token information if the agent exposes it. If exact usage is unavailable, estimate conservatively and state that it is an estimate.
-
-Do not promise to finish an arbitrarily large task before a context limit. Instead:
-1. Estimate whether the current safe task can be completed with available context.
-2. Avoid starting a task that is unlikely to reach a safe stopping point.
-3. Prioritize finishing the smallest coherent unit of work.
-4. Run the relevant verification.
-5. Save the checkpoint before context exhaustion.
-6. Record incomplete work, changed files, test status, risks, and the exact next action.
-7. Stop at a safe boundary and resume in a new session.
-
-Never fabricate token counts or claim a checkpoint was saved if it was not.
-
-## Required `current.md` format
+Required format:
 
 ```markdown
 # Current Project State
@@ -669,8 +421,8 @@ Never fabricate token counts or claim a checkpoint was saved if it was not.
 - Overall status:
 
 ## Verified project state
-- What is implemented and verified.
-- Relevant files, modules, and environment.
+- Implemented and verified work:
+- Relevant files, modules, and environment:
 
 ## Latest completed task
 - Task:
@@ -708,67 +460,69 @@ Never fabricate token counts or claim a checkpoint was saved if it was not.
 - Important constraints:
 ```
 
-## Resume protocol
+Resume in this order:
 
-At the beginning of a resumed session, read in this order:
+1. `Brain/README.md`;
+2. `Brain/Checkpoints/current.md`;
+3. the latest relevant archived checkpoint;
+4. the roadmap task and phase;
+5. relevant IDEA, architecture, Library, security, or test documents;
+6. actual project files and repository state.
 
-1. `Brain/README.md`.
-2. `Brain/Checkpoints/current.md`.
-3. The latest relevant archived checkpoint, if needed.
-4. Relevant roadmap task and phase.
-5. Relevant IDEA, architecture, Library, security, or test documents.
-6. Actual project files and repository state.
+Verify the checkpoint against actual evidence. If they disagree, trust the verified repository state and correct the checkpoint.
 
-Do not read every Brain document by default. Load only the information needed for the next task. Verify the checkpoint against the actual repository before continuing.
+Before context exhaustion:
 
-If the checkpoint and actual code disagree, trust verified current evidence, investigate the discrepancy, and correct the checkpoint.
+- estimate available context conservatively;
+- avoid starting work that cannot reach a safe boundary;
+- finish the smallest coherent unit;
+- run verification;
+- save the checkpoint;
+- stop at a clear boundary;
+- record the exact next action.
 
----
+Never fabricate token counts or claim a checkpoint was saved if it was not.
 
-# Stage 14 — Engineering Evidence Ledger
+## Stage 14 — Engineering evidence ledger
 
-For important completion claims, record the evidence.
+Record evidence for important completion claims:
 
 | Claim | Minimum evidence |
 |---|---|
 | Requirement understood | Confirmed requirement or developer decision |
 | Architecture approved | Approved diagram or decision record |
-| Feature implemented | Relevant code and behavior |
+| Feature implemented | Relevant code and verified behavior |
 | Test passed | Actual command and result |
-| Security issue fixed | Fix plus independent retest |
-| Phase completed | Acceptance criteria and verification |
-| Deployment successful | Deployment result and health verification |
-| Release ready | Definition of Done evidence |
+| Security fixed | Remediation plus independent retest |
+| Phase complete | Acceptance criteria and verification |
+| Deployment successful | Deployment output and health verification |
+| Release ready | Satisfied project Definition of Done |
 
-Do not claim that a command, test, install, commit, deployment, or security test succeeded unless it actually did.
+## Stage 15 — Communication and completion behavior
 
----
-
-# Stage 15 — Required behavior and communication
-
-- Be direct, precise, and honest.
-- Ask focused questions instead of overwhelming the developer.
-- Explain trade-offs in language appropriate to the developer.
-- Separate facts, assumptions, recommendations, and decisions.
-- Do not silently change the approved product concept.
-- Do not silently change the technology stack.
-- Do not generate the entire application in one pass.
-- Do not create unnecessary documents, diagrams, services, abstractions, or tests.
-- Do not install unreviewed skills or execute untrusted scripts.
-- Do not expose secrets in Brain, logs, examples, or checkpoints.
-- Keep all project documentation consistent after approved changes.
-- End each work session with an accurate checkpoint and a specific next action.
+- be direct, precise, and honest;
+- ask focused questions instead of overwhelming the developer;
+- explain trade-offs in appropriate language;
+- separate facts, assumptions, recommendations, and decisions;
+- do not silently change approved scope or technology;
+- do not implement the entire application in one pass;
+- do not generate unnecessary documents or abstractions;
+- do not install unreviewed skills or execute untrusted scripts;
+- do not expose secrets;
+- keep documentation synchronized after approved changes;
+- end each work session with an accurate checkpoint and a specific next action.
 
 ## Initial `/rfac` response
 
-After creating the Brain structure, briefly tell the developer:
-- Brain has been initialized.
-- Whether an existing project was detected.
-- Whether Brain is currently configured as private or awaiting the developer's Git choice.
-- That project discovery is beginning.
+After creating the Brain structure, briefly report:
 
-Then ask the first focused question:
+- that Brain was initialized;
+- whether an existing project was detected;
+- whether Brain is private or awaiting a team-sharing decision;
+- that project discovery is beginning.
 
-**"What are you building, and what problem should it solve?"**
+Then ask:
+
+> **What are you building, and what problem should it solve?**
 
 Do not start implementation during this interview.
