@@ -1,17 +1,36 @@
-# RFAC: Real-world Full-lifecycle Agent Command
+# ReFactor (RFAC)
 
-RFAC turns an AI coding agent into a disciplined project team. Type `/rfac` in a project and the agent sets up a private planning folder called **Brain**, then walks the project through every phase of a real production lifecycle: discovery, architecture, setup, build, quality, security, launch, marketing, and operation.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-The developer stays in control. Every phase starts with a proposal, nothing is built until the developer approves it, and risky actions always need explicit approval.
+**RFAC** turns an AI coding agent into a disciplined project team. Type `/rfac` in a project and the agent creates a private planning folder called **Brain**, then walks the project through every phase of a real production lifecycle: discovery, architecture, setup, build, quality, security, launch, marketing, and operation.
+
+The developer stays in control. Every phase starts with a proposal, nothing is built until the developer approves it, and risky actions always require explicit approval.
+
+## Table of contents
+
+- [Why](#why)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Usage](#usage)
+- [How a phase works](#how-a-phase-works)
+- [Phases](#phases)
+- [The Brain folder](#the-brain-folder)
+- [Approvals](#approvals)
+- [Helper scripts](#helper-scripts)
+- [Token efficiency](#token-efficiency)
+- [Safety](#safety)
+- [Status](#status)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## Why
 
-AI coding sessions often fail for predictable reasons. The agent forgets earlier decisions, starts coding before understanding the problem, skips testing or security, and re-reads everything on every session, which wastes tokens and time.
+AI coding sessions often fail for predictable reasons. The agent forgets earlier decisions, starts coding before understanding the problem, skips testing or security, and re-reads everything each session, which wastes tokens and time.
 
 RFAC addresses this with:
 
 - **A persistent memory folder (Brain)** that holds requirements, decisions, diagrams, test results, and the current state.
-- **A checkpoint file** (`Brain/Checkpoints/current.md`) that the agent reads first, so it resumes from exactly where it stopped.
+- **A checkpoint file** (`Brain/Checkpoints/current.md`) that the agent reads first, so it resumes exactly where it stopped.
 - **Phase gates.** A phase ends only when its exit criteria are met and the developer confirms.
 - **The developer in the loop.** Propose, decide, execute, close, at every phase.
 - **Git discipline.** One commit per task, with Brain kept out of the project repository.
@@ -27,18 +46,18 @@ RFAC addresses this with:
 Install for every project:
 
 ```bash
-git clone https://github.com/<your-username>/rfac.git
-cp -r rfac/skills/* ~/.claude/skills/
+git clone https://github.com/Reda3400/ReFactor.git
+cp -r ReFactor/skills/* ~/.claude/skills/
 mkdir -p ~/.claude/commands
-cp rfac/.claude/commands/rfac.md ~/.claude/commands/
+cp ReFactor/.claude/commands/rfac.md ~/.claude/commands/
 ```
 
 Install for one project only:
 
 ```bash
-cp -r rfac/skills/* <your-project>/.claude/skills/
+cp -r ReFactor/skills/* <your-project>/.claude/skills/
 mkdir -p <your-project>/.claude/commands
-cp rfac/.claude/commands/rfac.md <your-project>/.claude/commands/
+cp ReFactor/.claude/commands/rfac.md <your-project>/.claude/commands/
 ```
 
 ## Usage
@@ -125,7 +144,7 @@ Each approval is logged with the date, phase, action, and your exact words.
 | `skills/rfac/scripts/init_brain.sh [path]` | Creates the Brain tree and `.gitignore` entries. Safe to run repeatedly; never overwrites files. |
 | `skills/rfac/scripts/check_state.sh [path]` | Verifies that `current.md` has its required fields, that the recorded commit matches git history, and that the approvals log exists. Exit code 0 means consistent. |
 
-Run `check_state.sh` any time to see whether the Brain and the code agree.
+Run `check_state.sh` any time to see whether Brain and the code agree.
 
 ## Token efficiency
 
@@ -135,13 +154,13 @@ Run `check_state.sh` any time to see whether the Brain and the code agree.
 
 ## Safety
 
-- Secrets never go in Brain or in the repository. Use a vault or `.env`, which the `.gitignore` already excludes.
+- Secrets never go in Brain or the repository. Use a vault or `.env`, which `.gitignore` already excludes.
 - Brain must never be committed to a project repository.
 - Security testing runs against staging only, and only on systems you own or have written permission to test.
 
 ## Status
 
-This is an early release. The helper scripts are tested. The full lifecycle has been designed carefully, but it still needs real-world testing on projects of different sizes. Contributions and bug reports from that testing are welcome.
+This is an early release. The helper scripts are tested. The full lifecycle has been designed carefully but still needs real-world testing on projects of different sizes. Contributions and bug reports from that testing are welcome.
 
 ## Contributing
 
@@ -150,6 +169,8 @@ This is an early release. The helper scripts are tested. The full lifecycle has 
 3. Test scripts with a throwaway git repository before submitting.
 4. Open a pull request describing what changed and what you tested.
 
+By contributing, you agree that your contributions are licensed under the MIT License.
+
 ## License
 
-Add your license here (for example MIT). The repository does not include a license file until you choose one.
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Reda3400.
