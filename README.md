@@ -1,127 +1,155 @@
-# ReFactore
+# RFAC: Real-world Full-lifecycle Agent Command
 
-ReFactore makes an AI coding agent work like a disciplined software-engineering team rather than a code generator.
+RFAC turns an AI coding agent into a disciplined project team. Type `/rfac` in a project and the agent sets up a private planning folder called **Brain**, then walks the project through every phase of a real production lifecycle: discovery, architecture, setup, build, quality, security, launch, marketing, and operation.
 
-It adds a structured workflow for understanding a product, recording decisions, designing before implementation, working in verifiable increments, preserving context, testing, security review, and release planning.
+The developer stays in control. Every phase starts with a proposal, nothing is built until the developer approves it, and risky actions always need explicit approval.
 
-## What ReFactore Provides
+## Why
 
-- **Project discovery** — clarifies the product vision, users, requirements, constraints, risks, and success criteria.
-- **A persistent project Brain** — keeps requirements, architecture, technology decisions, checkpoints, tests, and release plans under `Brain/`.
-- **Behavioral design** — uses the diagrams and lightweight prototypes needed to validate how the system should work.
-- **Change management** — classifies changes and identifies their impact before implementation.
-- **Technology decisions** — presents stack options and trade-offs, then records the developer’s approval.
-- **Skill discovery** — evaluates relevant engineering and stack-specific skills before integrating them.
-- **Incremental delivery** — divides work into small, testable tasks with acceptance criteria.
-- **Evidence-based completion** — does not claim success without code, command results, test evidence, or operational verification.
-- **Secure resumption** — uses checkpoints so future sessions continue from verified project state.
+AI coding sessions often fail for predictable reasons. The agent forgets earlier decisions, starts coding before understanding the problem, skips testing or security, and re-reads everything on every session, which wastes tokens and time.
 
-## When to Use It
+RFAC addresses this with:
 
-Invoke ReFactore with:
+- **A persistent memory folder (Brain)** that holds requirements, decisions, diagrams, test results, and the current state.
+- **A checkpoint file** (`Brain/Checkpoints/current.md`) that the agent reads first, so it resumes from exactly where it stopped.
+- **Phase gates.** A phase ends only when its exit criteria are met and the developer confirms.
+- **The developer in the loop.** Propose, decide, execute, close, at every phase.
+- **Git discipline.** One commit per task, with Brain kept out of the project repository.
 
-```text
-/rfac
-```
+## Requirements
 
-Use it for substantial software projects that involve architecture, multiple components, persistent data, integrations, security, deployment, or work spanning several sessions.
-
-ReFactore scales down for simpler tasks and should not create a full project Brain or extensive documents for a trivial script or one-off edit.
-
-## How It Works
-
-ReFactore follows a staged workflow:
-
-1. Inspect the existing project and initialize the project Brain.
-2. Interview the developer and assess project complexity.
-3. Record the product vision and requirements.
-4. Evaluate the impact of proposed changes.
-5. Design the architecture and useful behavioral prototype.
-6. Choose and approve the technology stack.
-7. Discover and evaluate relevant specialist skills.
-8. Create a roadmap of small, verifiable tasks.
-9. Implement, test, document, and verify each task.
-10. Apply security and operational reviews when relevant.
-11. Save an accurate checkpoint for the next session.
-
-The developer remains in control of product scope and final technology decisions. Coding does not begin until discovery, design, setup, and implementation planning have reached the appropriate approval gates.
-
-## Project Brain
-
-ReFactore maintains project knowledge in a `Brain/` directory. A typical structure includes:
-
-```text
-Brain/
-├── README.md
-├── IDEA/
-├── Checkpoints/
-├── Roadmap/
-├── Architectures/
-├── Prototype/
-├── Library/
-├── Security/
-├── Test/
-├── Marketing/
-├── Distribution/
-├── Ads/
-├── Release/
-└── Project/
-```
-
-Only artifacts needed by the project are created. By default, `Brain/` is private and excluded with `.gitignore`. Developers can choose team mode when project knowledge should be shared through version control.
-
-## Core Principles
-
-- Understand the problem before changing the code.
-- Distinguish confirmed facts, assumptions, recommendations, and decisions.
-- Design before implementation.
-- Validate behavior as well as appearance.
-- Make changes in small, controlled increments.
-- Use real verification as evidence of completion.
-- Preserve context instead of rediscovering it in every session.
-- Protect existing repository work and shared history.
-- Use relevant skills without adding unnecessary dependencies.
-- Test and secure authorized systems within clearly defined scope.
+- An AI coding agent that supports Agent Skills and slash commands (Claude Code is the reference target)
+- Git
+- Bash (on Windows, use Git Bash or WSL)
 
 ## Installation
 
-Place `SKILL.md` in the skill directory supported by your AI coding agent.
+Install for every project:
 
-No credentials or external services are required by the skill itself. Optional integrations, tools, or specialist skills must be evaluated separately before installation.
-
-## Example Workflow
-
-```text
-User: /rfac
-
-ReFactore:
-- initializes the project Brain;
-- identifies whether the directory is new or existing;
-- asks for the product vision and problem;
-- assesses complexity;
-- records requirements and decisions;
-- proposes architecture and a compatible stack;
-- creates a focused implementation roadmap.
+```bash
+git clone https://github.com/<your-username>/rfac.git
+cp -r rfac/skills/* ~/.claude/skills/
+mkdir -p ~/.claude/commands
+cp rfac/.claude/commands/rfac.md ~/.claude/commands/
 ```
 
-For resumed sessions, ReFactore begins with `Brain/README.md` and `Brain/Checkpoints/current.md`, verifies their state against the repository, and continues with the next approved task.
+Install for one project only:
 
-## Security and Privacy
+```bash
+cp -r rfac/skills/* <your-project>/.claude/skills/
+mkdir -p <your-project>/.claude/commands
+cp rfac/.claude/commands/rfac.md <your-project>/.claude/commands/
+```
 
-ReFactore does not expose credentials or private project information in Brain files, logs, examples, or checkpoints.
+## Usage
 
-Red-team testing is limited to systems and environments explicitly authorized by the developer. Scope, excluded systems, test data, rate limits, and stop conditions must be established before testing.
+In your project folder, start your agent and run:
 
-## Repository Files
+```
+/rfac
+```
 
-- `SKILL.md` — complete activation rules and workflow instructions.
-- `README.md` — overview and usage guidance.
-- `LICENSE` — repository license terms.
+**First run:** Brain is created with its folder tree and template files, `.gitignore` is updated, and discovery begins. The agent asks one question at a time about the problem, users, scope, and requirements.
+
+**Later runs:** The agent reads `Brain/Checkpoints/current.md`, checks it against git history, and continues the current phase.
+
+**Status only:** Ask "where does the project stand?" and the agent answers from the checkpoint without loading phase skills.
+
+## How a phase works
+
+Every phase follows the same four steps:
+
+1. **Propose.** The agent reads only the phase inputs and presents a plan with options, trade-offs, and a recommendation.
+2. **Decide.** You accept, change, or reject any part. Your decisions are recorded in the checkpoint.
+3. **Execute.** The agent does only what was approved. New information triggers a new proposal.
+4. **Close.** The agent summarizes, commits, writes a checkpoint, and asks you to confirm the exit gate.
+
+## Phases
+
+| # | Skill | Writes to Brain | Exit gate |
+|---|---|---|---|
+| 0 | `grill_with_docs` | `IDEA/` | Brief, requirements, and scope approved |
+| 1 | `architecture` | `Architectures/`, `Library/`, `Prototype/` | Design, stack, and prototype approved |
+| 2 | `setup` | `Library/tools.md`, `Hosting/setup.md`, repo, CI | Empty app deploys to staging from CI |
+| 3 | `build` | `Roadmap/`, code | Tasks done, tests pass, developer reviewed |
+| 4 | `quality` | `Testing/` | Score meets Phase 0 targets |
+| 5 | `security` | `Security/` | Findings fixed and retested |
+| 6 | `launch` | `Hosting/`, `Checkpoints/` | Go/no-go approved, canary healthy |
+| 7 | `marketing` | `Marketing/` | Assets approved (optional, drafts only) |
+| 8 | `operate` | `Roadmap/`, `Checkpoints/` | Continuous, quarterly review |
+
+### Build phase details
+
+Before coding, the agent proposes a task list. Each task is marked **core** or **routine**.
+
+- **Core tasks** (data model changes, auth or payments, shared APIs, rewriting existing behavior, or more than about 10 files / 400 lines) pause for your review before the next task starts.
+- **Routine tasks** run without stopping.
+- After all tasks finish, you review the full result, edit anything you like, and the agent updates Brain to match your final code.
+
+## The Brain folder
+
+```
+Brain/
+├── IDEA/            problem, requirements, vision, glossary, scope, decisions
+├── Architectures/   concept, C4 diagrams, ERD, UML flows
+├── Prototype/       clickable prototype
+├── Library/         stack, tools, API contracts
+├── Brand/           colors, fonts, references, inspiration images
+├── Checkpoints/     current.md (entry point), checkpoint-NNN.md, approvals.md
+├── Roadmap/         tasks.md, previous tasks/
+├── Testing/         functional, load, stress, performance, security, Score.md
+├── Security/        findings (Hack.md), fixes, retests
+├── Marketing/       plan, target audience, ads and video versions
+└── Hosting/         host.md, setup.md (deploy and rollback)
+```
+
+Brain is created inside each user project and excluded from git by `.gitignore`. Its contents stay private.
+
+## Approvals
+
+These actions always require your explicit approval. The agent checks `Checkpoints/approvals.md` first and asks if no matching approval exists.
+
+- Production deploys
+- Creating paid cloud resources (the agent shows the monthly estimate first)
+- Publishing ads, posts, or emails
+- Deleting data or dropping tables
+- Installing dependencies outside the approved stack
+- Changing any credential or secret
+
+Each approval is logged with the date, phase, action, and your exact words.
+
+## Helper scripts
+
+| Script | Purpose |
+|---|---|
+| `skills/rfac/scripts/init_brain.sh [path]` | Creates the Brain tree and `.gitignore` entries. Safe to run repeatedly; never overwrites files. |
+| `skills/rfac/scripts/check_state.sh [path]` | Verifies that `current.md` has its required fields, that the recorded commit matches git history, and that the approvals log exists. Exit code 0 means consistent. |
+
+Run `check_state.sh` any time to see whether the Brain and the code agree.
+
+## Token efficiency
+
+- The agent reads `current.md` (under 40 lines) at the start of each session, not the whole Brain.
+- Each phase loads only its own skill and only the Brain files it lists as inputs.
+- Long tool output is summarized, not pasted into Brain.
+
+## Safety
+
+- Secrets never go in Brain or in the repository. Use a vault or `.env`, which the `.gitignore` already excludes.
+- Brain must never be committed to a project repository.
+- Security testing runs against staging only, and only on systems you own or have written permission to test.
+
+## Status
+
+This is an early release. The helper scripts are tested. The full lifecycle has been designed carefully, but it still needs real-world testing on projects of different sizes. Contributions and bug reports from that testing are welcome.
 
 ## Contributing
 
-Contributions should improve clarity, safety, evidence-based engineering, and practical workflow behavior. Preserve ReFactore’s core distinctions between facts, assumptions, recommendations, decisions, and verified completion.
+1. Fork the repository and create a branch.
+2. Keep each phase skill focused on its own phase. Shared rules belong in `skills/rfac/SKILL.md`.
+3. Test scripts with a throwaway git repository before submitting.
+4. Open a pull request describing what changed and what you tested.
 
 ## License
 
-See [`LICENSE`](LICENSE) for license terms.
+Add your license here (for example MIT). The repository does not include a license file until you choose one.
