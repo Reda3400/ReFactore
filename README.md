@@ -37,27 +37,34 @@ RFAC addresses this with:
 
 ## Requirements
 
-- An AI coding agent that supports Agent Skills and slash commands (Claude Code is the reference target)
+- An AI coding agent that supports the Agent Skills format (`SKILL.md` folders) and custom slash commands
 - Git
 - Bash (on Windows, use Git Bash or WSL)
 
+Check your agent's documentation for where it loads skills and commands from. The steps below use placeholders for those folders.
+
 ## Installation
+
+First, clone the repository:
+
+```bash
+git clone https://github.com/Reda3400/ReFactor.git
+```
+
+Then copy the files into your agent's folders. Replace `<agent-skills-dir>` and `<agent-commands-dir>` with the paths your agent uses.
 
 Install for every project:
 
 ```bash
-git clone https://github.com/Reda3400/ReFactor.git
-cp -r ReFactor/skills/* ~/.claude/skills/
-mkdir -p ~/.claude/commands
-cp ReFactor/.claude/commands/rfac.md ~/.claude/commands/
+cp -r ReFactor/skills/* <agent-skills-dir>/
+cp ReFactor/commands/rfac.md <agent-commands-dir>/
 ```
 
-Install for one project only:
+Install for one project only, by using that project's own skills and commands folders:
 
 ```bash
-cp -r ReFactor/skills/* <your-project>/.claude/skills/
-mkdir -p <your-project>/.claude/commands
-cp ReFactor/.claude/commands/rfac.md <your-project>/.claude/commands/
+cp -r ReFactor/skills/* <your-project>/<agent-skills-dir>/
+cp ReFactor/commands/rfac.md <your-project>/<agent-commands-dir>/
 ```
 
 ## Usage
